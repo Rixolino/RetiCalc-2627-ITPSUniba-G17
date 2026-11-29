@@ -1,1 +1,6 @@
 *.exe
+*.app
+*.command
+*.dmg
+*.pkg
+*.sh
