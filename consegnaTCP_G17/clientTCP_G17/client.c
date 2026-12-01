@@ -5,17 +5,15 @@
 #include <errno.h>
 
 #if defined _WIN32
-#include <winsock.h>
+#include <winsock2.h>
 #else
 #define closesocket close
 #include <netinet/in.h>
 #include <sys/socket.h>
-#include <netinet/in.h>
 #include <arpa/inet.h>
 #include <unistd.h>
-#define closesocket close
 typedef int SOCKET;
-#define INVALID_SOCKET(-1)
+#define INVALID_SOCKET (-1)
 #endif
 
 #ifndef MSG_NOSIGNAL
@@ -166,7 +164,7 @@ int main(void)
     long long port;
     if (askIP(address) != 0 || askNumber("Inserisci il numero di porta (1-65535): ", 1, 65535, &port) != 0)
     {
-        ErrorHandler("Errore nella lettura dell'IP\n");
+        ErrorHandler("Input terminato\n");
         ClearWinSock();
         return EXIT_FAILURE;
     }
@@ -174,7 +172,7 @@ int main(void)
     struct sockaddr_in sad;
     memset(&sad, 0, sizeof(sad));
     sad.sin_family = AF_INET;
-    sad.sin_port = htons(port);
+    sad.sin_port = htons((unsigned short)port);
     sad.sin_addr.s_addr = inet_addr(address);
     SOCKET clientSocket = socket(PF_INET, SOCK_STREAM, IPPROTO_TCP);
      if (clientSocket == INVALID_SOCKET)
@@ -194,7 +192,6 @@ int main(void)
         return EXIT_FAILURE;
     }
 
-    printf("Connessione avvenuta con successo\n");
 
     // Passo 6: ricezione e stampa
     char buf[BUFFERSIZE];
