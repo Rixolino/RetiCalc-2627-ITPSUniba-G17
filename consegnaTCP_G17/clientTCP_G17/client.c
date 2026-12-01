@@ -205,6 +205,7 @@ int main(void)
         ClearWinSock();
         return EXIT_FAILURE;
     }
+    printf("%s\n", buf);
     int status = EXIT_SUCCESS;
     while (1)
     
