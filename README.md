@@ -2,9 +2,9 @@
 
 Componenti: Simone Risola, Grazia Roberta Savino, Francesco Vino
 
-Sistema operativo: Windows
-Editor: Visual Studio Code (con Live Share)
-Compilatore: GCC (MinGW-w64)
+- Sistema operativo: Windows
+- Editor: Visual Studio Code (con Live Share)
+- Compilatore: GCC (MinGW-w64)
 
 ## Compilazione
 
